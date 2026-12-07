@@ -3,7 +3,7 @@
 #   docker build -f services/predicciones/Dockerfile -t statline/predicciones:local .
 #   docker build -f services/predicciones/Dockerfile --target test .   # lint + types + tests
 
-FROM python:3.12-slim AS base
+FROM python:3.15-slim AS base
 COPY --from=ghcr.io/astral-sh/uv:0.5.4 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
@@ -25,7 +25,7 @@ FROM deps AS build
 COPY services/predicciones/ ./
 RUN uv sync --frozen --no-dev
 
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 # The commit this image was built from (cd.yml build arg; empty in CI). Sentry tags every
 # error with it, and it survives the promotion of the image to prod under another tag (D-43).
 ARG SENTRY_RELEASE=""
